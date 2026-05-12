@@ -1135,6 +1135,15 @@ class ZImagePixelSpace(ZImage):
     def get_model(self, state_dict, prefix="", device=None):
         return model_base.ZImagePixelSpace(self, device=device)
 
+class TwinFlow_Z_Image(ZImage):
+    unet_config = {
+        "image_model": "twinflow_z_image",
+    }
+
+    def get_model(self, state_dict, prefix="", device=None):
+        out = model_base.TwinFlow_Z_Image(self, device=device)
+        return out
+        
 class WAN21_T2V(supported_models_base.BASE):
     unet_config = {
         "image_model": "wan2.1",
@@ -2044,6 +2053,7 @@ models = [
     CosmosI2VPredict2,
     ZImagePixelSpace,
     ZImage,
+    TwinFlow_Z_Image,
     Lumina2,
     WAN22_T2V,
     WAN21_CausalAR_T2V,
